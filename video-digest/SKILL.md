@@ -13,7 +13,7 @@ This skill is written in English, but always answer in the user's language, even
 
 - Works for any topic: tech, health, finance, history, DIY, news, anything. Do not assume the subject.
 - Verify, do not trust the speaker. Confidence, view counts and "experts say" are not evidence.
-- Usefulness is about this user, not people in general. Judge it from what you know about them.
+- Usefulness is about this user, not people in general. Judge it from what you know about them, and from the interests they have stated, not only from their current projects.
 - Short and scannable. The digest is a starting point; depth comes when the user asks for it.
 - Never invent sources. If you could not verify something, say so.
 
@@ -46,7 +46,12 @@ Give each summary point one verdict:
 
 ## Step 3: Judge usefulness for this user
 
-Use what you know about the user: their profile, memory, preferences, ongoing projects, the context files they keep. Ask yourself what in this content they could actually apply, learn from, or should be careful about, given their work, projects, tools and interests.
+Use what you know about the user: their profile, memory, preferences, ongoing projects, the context files they keep. If a context or interests file is available in the session, read it before scoring. Ask yourself what in this content they could actually apply, learn from, or should be careful about, given their work, projects, tools and interests.
+
+Usefulness has two parts, and both count:
+
+- Direct use: something they can apply to their work or projects now.
+- Staying informed: news, tools, models or techniques inside the areas they follow, even when they have no immediate use. Do not lower the score just because the content is not tied to their current work or product; if it falls inside their stated interests, it is relevant. When the user has a stronger focus inside a broad interest, content in that focus scores higher than content in the rest of the interest.
 
 If you know nothing relevant about them, judge for a curious generalist and say so in the score line. Never mention private details unnecessarily; just let them shape the judgment.
 
@@ -72,7 +77,7 @@ Tell me which points to dig into.
 Scoring:
 
 - **Accuracy**: 9-10 everything important checks out; 7-8 small errors or outdated details; 5-6 a mix of right and wrong or misleading framing; 3-4 mostly wrong or misleading; 1-2 false or harmful. Weigh claims by how much the content depends on them, not by count.
-- **Useful for you**: 9-10 directly applicable to what the user is doing now; 7-8 relevant to their interests or work; 5-6 interesting but no clear use; 3-4 marginal; 1-2 nothing for them.
+- **Useful for you**: 9-10 directly applicable to what the user is doing now, or a major development in their main focus; 7-8 relevant to their interests or work; 5-6 interesting but no clear use; 3-4 marginal; 1-2 nothing for them.
 
 Summary rules:
 
