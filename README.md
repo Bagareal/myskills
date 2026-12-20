@@ -14,6 +14,7 @@ A collection of [Claude](https://claude.ai) skills, mostly for AI product imager
 | [summarize](summarize) | Fetches a link (article, blog post, page) and replies with a structured summary in your language: thesis, key arguments, examples, FAQ, conclusion | Summary |
 | [video-digest](video-digest) | Digests a pasted video or podcast transcript on any topic: accuracy score from web fact-checks, usefulness score for you, numbered summary with a verdict per point, what you can use, then deep dives on the points you pick | Digest, then deep dives |
 | [session-handoff](session-handoff) | Before you leave a long chat and come back later, writes a short recap (goal, decisions, current state, files and commands, open points, next step) to attach to a fresh chat; checks the real state read-only where tools exist | One Markdown file |
+| [gamedev-skills-bridge](gamedev-skills-bridge) | When you build or improve a game, attaches the public `gamedev-skills/awesome-gamedev-agent-skills` collection to the session, picks the skills that fit, reads them in full and applies their workflow, then reports which parts were followed | Game work guided by those skills |
 
 The four imagery skills share the same principle: **the render's geometry is never regenerated.** A multi-image editing model only paints real materials onto it (from photos, or from the spec documents in `render-to-packshot`), and a local check (silhouette IoU plus a 50% overlay) confirms that nothing moved before the result is shown.
 
@@ -49,7 +50,7 @@ Each skill's README has a "Connectors and credits" section with the exact parame
 ```bash
 git clone https://github.com/Bagareal/myskills.git
 mkdir -p ~/.claude/skills
-cp -r myskills/ramble-to-brief myskills/render-reskin myskills/render-to-packshot myskills/render-to-product-video myskills/scene-reskin myskills/session-handoff myskills/summarize myskills/video-digest ~/.claude/skills/
+cp -r myskills/gamedev-skills-bridge myskills/ramble-to-brief myskills/render-reskin myskills/render-to-packshot myskills/render-to-product-video myskills/scene-reskin myskills/session-handoff myskills/summarize myskills/video-digest ~/.claude/skills/
 ```
 
 ### Building the zips yourself
@@ -62,6 +63,7 @@ zip -r render-reskin.zip render-reskin -x '*/__pycache__/*'
 zip -r render-to-packshot.zip render-to-packshot -x '*/__pycache__/*'
 zip -r render-to-product-video.zip render-to-product-video -x '*/__pycache__/*' 'render-to-product-video/examples/*'
 zip -r scene-reskin.zip scene-reskin -x '*/__pycache__/*'
+zip -r gamedev-skills-bridge.zip gamedev-skills-bridge
 zip -r ramble-to-brief.zip ramble-to-brief
 zip -r session-handoff.zip session-handoff
 zip -r summarize.zip summarize
@@ -72,6 +74,9 @@ zip -r video-digest.zip video-digest
 
 ```
 myskills/
+├── gamedev-skills-bridge/
+│   ├── SKILL.md
+│   └── README.md
 ├── ramble-to-brief/
 │   ├── SKILL.md
 │   └── README.md
