@@ -1,6 +1,7 @@
 ---
 name: scene-reskin
 description: Replace a grey 3D product stand-in placed in a photo of an environment (a _SCENE export from the 3D viewer) with the real product from photos, same position, perspective and size, with AI-made shadows, contact shadow and reflections, plus a position check.
+disable-model-invocation: true
 ---
 
 # scene-reskin

@@ -1,6 +1,7 @@
 ---
 name: video-digest
 description: Digest a pasted video or podcast transcript on any topic - fact-check score, usefulness-for-me score, numbered summary with a verdict per point, what I can use - then deep-dive into the points I pick.
+disable-model-invocation: true
 ---
 
 # video-digest

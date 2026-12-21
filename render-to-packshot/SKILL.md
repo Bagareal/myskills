@@ -1,6 +1,7 @@
 ---
 name: render-to-packshot
 description: Turn a grey 3D product render into a photorealistic packshot using only the product's spec documents (marking spec, colour spec, colour conversion chart), no photos, keeping the geometry pixel-exact, with a position check and transparent cutout.
+disable-model-invocation: true
 ---
 
 # render-to-packshot

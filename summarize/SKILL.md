@@ -1,6 +1,7 @@
 ---
 name: summarize
 description: When the user sends a link (article, blog post, page) to summarize, fetch it and reply with a structured summary in the user's language.
+disable-model-invocation: true
 ---
 
 # Summarize

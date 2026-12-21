@@ -16,6 +16,17 @@ A collection of [Claude](https://claude.ai) skills, mostly for AI product imager
 | [session-handoff](session-handoff) | Before you leave a long chat and come back later, writes a short recap (goal, decisions, current state, files and commands, open points, next step) to attach to a fresh chat; checks the real state read-only where tools exist | One Markdown file |
 | [gamedev-skills-bridge](gamedev-skills-bridge) | When you build or improve a game, attaches the public `gamedev-skills/awesome-gamedev-agent-skills` collection to the session, picks the skills that fit, reads them in full and applies their workflow, then reports which parts were followed | Game work guided by those skills |
 
+All skills are manual: they carry `disable-model-invocation: true`, so Claude runs them only when you call them, never on its own. See [docs/manual-invocation.md](docs/manual-invocation.md).
+
+## Third-party skills
+
+Skills by other authors that are used alongside these ones. They are not covered by this repository's license.
+
+| Skill | Author | What it does | Where |
+|---|---|---|---|
+| [grill-me](third-party/grill-me) | Matt Pocock (MIT) | Relentless interview that stress-tests a plan or design in rounds of numbered questions with recommended answers. Merged into one manual skill from the original `grill-me` and `grilling` | Copy in this repo, original in [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) |
+| `awesome-gamedev-agent-skills` | gamedev-skills | Collection of game development skills. Not copied here: `gamedev-skills-bridge` loads it into the session when you build a game | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) |
+
 The four imagery skills share the same principle: **the render's geometry is never regenerated.** A multi-image editing model only paints real materials onto it (from photos, or from the spec documents in `render-to-packshot`), and a local check (silhouette IoU plus a 50% overlay) confirms that nothing moved before the result is shown.
 
 ## Requirements
@@ -50,7 +61,7 @@ Each skill's README has a "Connectors and credits" section with the exact parame
 ```bash
 git clone https://github.com/Bagareal/myskills.git
 mkdir -p ~/.claude/skills
-cp -r myskills/gamedev-skills-bridge myskills/ramble-to-brief myskills/render-reskin myskills/render-to-packshot myskills/render-to-product-video myskills/scene-reskin myskills/session-handoff myskills/summarize myskills/video-digest ~/.claude/skills/
+cp -r myskills/gamedev-skills-bridge myskills/ramble-to-brief myskills/render-reskin myskills/render-to-packshot myskills/render-to-product-video myskills/scene-reskin myskills/session-handoff myskills/summarize myskills/video-digest myskills/third-party/grill-me ~/.claude/skills/
 ```
 
 ### Building the zips yourself
@@ -68,6 +79,7 @@ zip -r ramble-to-brief.zip ramble-to-brief
 zip -r session-handoff.zip session-handoff
 zip -r summarize.zip summarize
 zip -r video-digest.zip video-digest
+zip -r grill-me.zip third-party/grill-me
 ```
 
 ## Repository layout
@@ -126,13 +138,20 @@ myskills/
 ├── summarize/
 │   ├── SKILL.md
 │   └── README.md
-└── video-digest/
-    ├── SKILL.md
-    └── README.md
+├── video-digest/
+│   ├── SKILL.md
+│   └── README.md
+├── third-party/
+│   └── grill-me/           # Matt Pocock, MIT, merged into one skill
+│       ├── SKILL.md
+│       ├── README.md
+│       └── LICENSE
+└── docs/
+    └── manual-invocation.md
 ```
 
 `pad_to_ratio.py`, `compare.py` and `cutout.py` are duplicated on purpose, so that each skill folder works on its own.
 
 ## License
 
-[MIT](LICENSE). The example media in `render-to-product-video/examples/` are not covered by the license: see [DISCLAIMER.md](render-to-product-video/DISCLAIMER.md).
+[MIT](LICENSE). The skills in `third-party/` keep their own authors' licenses. The example media in `render-to-product-video/examples/` are not covered by the license: see [DISCLAIMER.md](render-to-product-video/DISCLAIMER.md).

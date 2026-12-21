@@ -1,6 +1,7 @@
 ---
 name: render-to-product-video
 description: From a grey 3D render plus real product photos, create a re-skin, a start frame in a described scene and a video that follows a reference camera move. Use for product videos made from renders.
+disable-model-invocation: true
 ---
 
 # render-to-product-video

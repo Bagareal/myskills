@@ -1,6 +1,7 @@
 ---
 name: session-handoff
 description: Write a short handoff recap (.md) before leaving a long chat, so work can resume in a fresh session. Use when the user says they are closing or will be back later.
+disable-model-invocation: true
 ---
 
 # session-handoff

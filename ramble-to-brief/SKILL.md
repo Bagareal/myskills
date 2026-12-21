@@ -1,6 +1,7 @@
 ---
 name: ramble-to-brief
 description: Turn a free-form ramble about a job into a complete brief, show what was understood, ask all open questions in one round, then run the job autonomously after an explicit go.
+disable-model-invocation: true
 ---
 
 # ramble-to-brief

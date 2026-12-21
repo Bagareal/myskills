@@ -1,6 +1,7 @@
 ---
 name: gamedev-skills-bridge
 description: Use when building or improving a game: load the gamedev-skills/awesome-gamedev-agent-skills repo into the session, read the right skills in full, and apply them. Not for non-game work.
+disable-model-invocation: true
 ---
 
 # Gamedev skills bridge

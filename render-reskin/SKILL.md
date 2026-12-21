@@ -1,6 +1,7 @@
 ---
 name: render-reskin
 description: Turn a grey 3D product render into a photorealistic packshot from real product photos, keeping the geometry pixel-exact, with a position check and optional transparent cutout.
+disable-model-invocation: true
 ---
 
 # render-reskin
